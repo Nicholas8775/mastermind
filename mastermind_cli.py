@@ -45,7 +45,7 @@ letter_to_number = {
 
 def make_row(game, row, ui_format):
     if row == -1:
-        data = game.get_answer()
+        data = [str(x) for x in game.get_answer()]
     else:
         data = list(game.get_attempt_entry(row))
     
@@ -54,13 +54,12 @@ def make_row(game, row, ui_format):
             pass
         case 1:
             for i in range(len(data)):
-                data[i] = colour_list[int(data[i])-1] + str(data[i]) + colour.END
+                data[i] = colour_list[int(data[i])-1] + data[i] + colour.END
         case 2:
             for i in range(len(data)):
                 data[i] = pin_list[int(data[i])-1]
 
     outcome = " ┃" + "┃".join(data) + "┃" 
-    #return " ┃{}┃{}┃{}┃{}┃".format(*data)
     return outcome
 
 def grade_row(game, row):
@@ -104,7 +103,13 @@ def make_attempt(game, ui_format, game_length):
 
     while True:
         display_current_state(game, ui_format, game_length)
-        guess = input("What is your guess?\n>>> ")
+        if ui_format == 2:
+            acceptable_inputs = f"{colour.RED}r{colour.END}, {colour.GREEN}g{colour.END}, {colour.YELLOW}y{colour.END}, {colour.AZURE}a{colour.END}, {colour.PURPLE}p{colour.END}, {colour.CYAN}c{colour.END}, {colour.ORANGE}o{colour.END}, {colour.BLACK}b{colour.END}, {colour.WHITE}w{colour.END}"
+        elif ui_format == 1:
+            acceptable_inputs = f"{colour.RED}1{colour.END}, {colour.GREEN}2{colour.END}, {colour.YELLOW}3{colour.END}, {colour.AZURE}4{colour.END}, {colour.PURPLE}5{colour.END}, {colour.CYAN}6{colour.END}, {colour.ORANGE}7{colour.END}, {colour.BLACK}8{colour.END}, {colour.WHITE}9{colour.END}"
+        else:
+            acceptable_inputs = "1, 2, 3, 4, 5, 6, 7, 8, 9"
+        guess = input("What is your guess? (acceptable inputs: " + acceptable_inputs + ")\n>>> ")
 
         if ui_format != 2:
             if len(guess) != len(game.secret) or not guess.isnumeric() or "0" in guess:
