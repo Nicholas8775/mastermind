@@ -1,5 +1,4 @@
-import os
-import random
+from random import randint
 
 
 class MMGame:
@@ -14,7 +13,7 @@ class MMGame:
         if answer is None:
             self.secret = ()
             for _ in range(game_size):
-                self.secret = (*self.secret, random.randint(1,9))
+                self.secret = (*self.secret, randint(1,9))
         else:
             self.secret = answer
         

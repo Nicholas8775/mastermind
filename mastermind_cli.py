@@ -1,4 +1,5 @@
 from mastermind import *
+from os import system
 
 
 class colour:
@@ -98,7 +99,7 @@ def display_current_state(game, ui_format, game_length, reveal_secret=False):
         print(row)
 
 def make_attempt(game, ui_format, game_length):
-    os.system("clear")
+    system("clear")
     print("")
 
     while True:
@@ -113,13 +114,13 @@ def make_attempt(game, ui_format, game_length):
 
         if ui_format != 2:
             if len(guess) != len(game.secret) or not guess.isnumeric() or "0" in guess:
-                os.system("clear")
+                system("clear")
                 print("Not valid input try again")
             else:
                 break
         else:
             if len(guess) != len(game.secret) or not all(letter in letter_to_number.keys() for letter in guess):
-                os.system("clear")
+                system("clear")
                 print("Not valid input try again")
             else:
                 guess = "".join(letter_to_number[l] for l in guess)
@@ -135,7 +136,7 @@ def play_game(format_choice, game_length, code_size):
         if sum(current_game.evaluation[-1][1:]) == 0:
             break
     
-    os.system("clear")
+    system("clear")
     print("")
     display_current_state(current_game, format_choice, game_length, reveal_secret=True)
 
