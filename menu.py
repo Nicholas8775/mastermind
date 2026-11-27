@@ -51,9 +51,46 @@ def random_game():
             system('clear')
 
 def manual_menu():
-    print("manual WIP")
-    input("Press Enter to Continue\n")
-    system('clear')
+    import mastermind_cli
+    while True:
+        system('clear')
+        print('')
+        while True:
+            print("How big is the code? Enter nothing to go back.")
+            length = input(">>> ")
+
+            if length == '':
+                system('clear')
+                return 0
+            elif not length.isnumeric() or int(length) <= 1:
+                system('clear')
+                print("Invalid input")
+            else:
+                break
+        
+        system('clear')
+        print('')
+
+        while True:
+            print(f"Enter a {length} digit code. Enter nothing to go back.")
+            code = input(">>> ")
+
+            if code == '':
+                system('clear')
+                return 0
+            elif not code.isnumeric or len(code) != int(length):
+                system('clear')
+                print("Invalid input")
+            else:
+                break
+        
+        mastermind_cli.play_game(1, 9, 4, (*map(int, code),))
+        
+        choice = input("\nEnter anything to play again\n>>> ")
+        if choice == '':
+            return 1
+    
+
 
 def load_menu():
     print("load WIP")

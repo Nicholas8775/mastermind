@@ -99,8 +99,8 @@ def display_current_state(game, ui_format, game_length, reveal_secret=False):
         print(row)
 
 def make_attempt(game, ui_format, game_length):
-    system("clear")
-    print("")
+    system('clear')
+    print('')
 
     while True:
         display_current_state(game, ui_format, game_length)
@@ -114,13 +114,13 @@ def make_attempt(game, ui_format, game_length):
 
         if ui_format != 2:
             if len(guess) != len(game.secret) or not guess.isnumeric() or "0" in guess:
-                system("clear")
+                system('clear')
                 print("Not valid input try again")
             else:
                 break
         else:
             if len(guess) != len(game.secret) or not all(letter in letter_to_number.keys() for letter in guess):
-                system("clear")
+                system('clear')
                 print("Not valid input try again")
             else:
                 guess = "".join(letter_to_number[l] for l in guess)
@@ -128,16 +128,16 @@ def make_attempt(game, ui_format, game_length):
 
     game.make_guess(guess)
 
-def play_game(format_choice, game_length, code_size):
-    current_game = MMGame(game_size=code_size)
+def play_game(format_choice, game_length, code_size, premade_code=None):
+    current_game = MMGame(game_size=code_size, answer=premade_code)
 
     for _ in range(game_length):
         make_attempt(current_game, format_choice, game_length)
         if sum(current_game.evaluation[-1][1:]) == 0:
             break
     
-    system("clear")
-    print("")
+    system('clear')
+    print('')
     display_current_state(current_game, format_choice, game_length, reveal_secret=True)
 
 
