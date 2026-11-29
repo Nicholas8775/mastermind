@@ -1,5 +1,6 @@
-import sys
 from os import system
+import sys
+import csv
 
 
 def display_menu(menu):
@@ -42,8 +43,18 @@ def play_menu():
 
 def random_game():
     import mastermind_cli
+
+    try:
+        with open('settings.csv', 'r') as f:
+            data = csv.reader(f)
+            settings = (*map(int, list(data)[0]),)
+    except FileNotFoundError:
+        settings = (1, 9, 4)
+        with open('settings.csv', 'w') as f:
+            csv.writer(f).writerow(settings)
+
     while True:
-        mastermind_cli.play_game(1, 9, 4)
+        mastermind_cli.play_game(*settings)
         play_again = input("Input anything to play again: ")
         if play_again == '':
             return 1
@@ -62,7 +73,7 @@ def manual_menu():
             if length == '':
                 system('clear')
                 return 0
-            elif not length.isnumeric() or int(length) <= 1:
+            elif not length.isnumeric() or int(length) < 1:
                 system('clear')
                 print("Invalid input")
             else:
@@ -90,7 +101,6 @@ def manual_menu():
         if choice == '':
             return 1
     
-
 
 def load_menu():
     print("load WIP")
