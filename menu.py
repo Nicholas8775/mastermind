@@ -1,13 +1,14 @@
 from os import system
+import mastermind_cli
 import sys
 import csv
 
 
 letter_to_number = {
-            'r': '1', 'g': '2', 'y': '3',
-            'a': '4', 'p': '5', 'c': '6',
-            'o': '7', 'b': '8', 'w': '9',
-        }
+    'r': '1', 'g': '2', 'y': '3',
+    'a': '4', 'p': '5', 'c': '6',
+    'o': '7', 'b': '8', 'w': '9',
+}
 
 
 def display_menu(menu):
@@ -49,8 +50,6 @@ def play_menu():
             return 0
 
 def random_game():
-    import mastermind_cli
-
     settings = read_settings()
     while True:
         mastermind_cli.play_game(*settings)
@@ -62,7 +61,6 @@ def random_game():
 
 def manual_menu():
     settings = read_settings()
-    import mastermind_cli
 
     while True: 
         system('clear')
