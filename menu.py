@@ -44,15 +44,7 @@ def play_menu():
 def random_game():
     import mastermind_cli
 
-    try:
-        with open('settings.csv', 'r') as f:
-            data = csv.reader(f)
-            settings = (*map(int, list(data)[0]),)
-    except FileNotFoundError:
-        settings = (1, 9, 4)
-        with open('settings.csv', 'w') as f:
-            csv.writer(f).writerow(settings)
-
+    settings = read_settings()
     while True:
         mastermind_cli.play_game(*settings)
         play_again = input("Input anything to play again: ")
@@ -95,7 +87,8 @@ def manual_menu():
             else:
                 break
         
-        mastermind_cli.play_game(1, 9, 4, (*map(int, code),))
+        settings = read_settings()
+        mastermind_cli.play_game(*settings, (*map(int, code),))
         
         choice = input("\nEnter anything to play again\n>>> ")
         if choice == '':
@@ -112,15 +105,9 @@ def options_menu():
     system('clear')
     print('')
     options = (back, edit_style, edit_length, edit_size)
+
     while True:
-        try:
-            with open('settings.csv', 'r') as f:
-                data = csv.reader(f)
-                settings = (*map(int, list(data)[0]),)
-        except FileNotFoundError:
-            settings = (1, 9, 4)
-            with open('settings.csv', 'w') as f:
-                csv.writer(f).writerow(settings)
+        settings = read_settings()
         
         print(f"(1) Interface style:                                         [{settings[0]}]\n")
         print(f"(2) Maximum game size:                                       [{settings[1]}]\n")
@@ -141,8 +128,23 @@ def options_menu():
             return 0
 
 def edit_style():
-    print("edit style WIP")
-    input("Press Enter to Continue\n")
+    system('clear')
+    print('')
+    
+    while True:
+        print("(0) Style [name to be added]: description to be added\n")
+        print("(1) Style [name to be added]: description to be added\n")
+        print("(2) Style [name to be added]: description to be added\n")
+
+        selection = input("\nSet what style you want (0, 1, 2): ")
+
+        if not selection.isnumeric() or int(selection) not in [0, 1, 2]:
+            system('clear')
+            print("Invalid input")
+        else:
+            edit_settings(0, int(selection))
+            break
+
     system('clear')
     print('')
 
@@ -158,6 +160,28 @@ def edit_size():
     system('clear')
     print('')
 
+
+def read_settings():
+    try:
+        with open('settings.csv', 'r') as f:
+            data = list(csv.reader(f))
+            settings = (*map(int, data[0]),)
+            if len(data) != 1 or len(settings) != 3 or settings[0] not in [0, 1, 2] or settings[1] < 1 or settings[2] < 1:
+                raise ValueError("Settings file is corrupted. Either fix it manually or delete it to reset to default values")
+    except FileNotFoundError:
+        settings = (1, 9, 4)
+        with open('settings.csv', 'w') as f:
+            csv.writer(f).writerow(settings)
+    
+    return settings
+
+def edit_settings(setting_to_edit, value_to_write):
+    new_settings = list(read_settings())
+    new_settings[setting_to_edit] = value_to_write
+
+    with open('settings.csv', 'w') as f:
+        csv.writer(f).writerow(new_settings)
+        
 
 def back():
     return 1
