@@ -107,10 +107,57 @@ def load_menu():
     input("Press Enter to Continue\n")
     system('clear')
 
+
 def options_menu():
-    print("options WIP")
+    system('clear')
+    print('')
+    options = (back, edit_style, edit_length, edit_size)
+    while True:
+        try:
+            with open('settings.csv', 'r') as f:
+                data = csv.reader(f)
+                settings = (*map(int, list(data)[0]),)
+        except FileNotFoundError:
+            settings = (1, 9, 4)
+            with open('settings.csv', 'w') as f:
+                csv.writer(f).writerow(settings)
+        
+        print(f"(1) Interface style:                                         [{settings[0]}]\n")
+        print(f"(2) Maximum game size:                                       [{settings[1]}]\n")
+        print(f"(3) Secret size (only used when randomly generating a game): [{settings[2]}]\n")
+
+        selection = input("\nWhich value do you want to edit? (0 for back): ")
+
+        try:
+            selected_value = options[int(selection)]
+        except:
+            system('clear')
+            print("Invalid input")
+            continue
+
+        result = selected_value()
+        if result == 1:
+            system('clear')
+            return 0
+
+def edit_style():
+    print("edit style WIP")
     input("Press Enter to Continue\n")
     system('clear')
+    print('')
+
+def edit_length():
+    print("edit game length WIP")
+    input("Press Enter to Continue\n")
+    system('clear')
+    print('')
+
+def edit_size():
+    print("edit secret size WIP")
+    input("Press Enter to Continue\n")
+    system('clear')
+    print('')
+
 
 def back():
     return 1
