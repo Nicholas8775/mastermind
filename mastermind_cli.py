@@ -26,10 +26,10 @@ class pins:
     ORANGE = colour.ORANGE + '⬤' + colour.END
 
 colour_list = [
-        colour.RED, colour.GREEN, colour.YELLOW,
-        colour.AZURE, colour.PURPLE, colour.CYAN,
-        colour.ORANGE, colour.BLACK, colour.WHITE,
-    ]
+    colour.RED, colour.GREEN, colour.YELLOW,
+    colour.AZURE, colour.PURPLE, colour.CYAN,
+    colour.ORANGE, colour.BLACK, colour.WHITE,
+]
 
 pin_list = [
     pins.RED, pins.GREEN, pins.YELLOW,
