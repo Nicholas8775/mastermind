@@ -3,6 +3,13 @@ import sys
 import csv
 
 
+letter_to_number = {
+            'r': '1', 'g': '2', 'y': '3',
+            'a': '4', 'p': '5', 'c': '6',
+            'o': '7', 'b': '8', 'w': '9',
+        }
+
+
 def display_menu(menu):
     for num, function_name in enumerate(menu):
         print(num+1, function_name[0])
@@ -54,45 +61,62 @@ def random_game():
             system('clear')
 
 def manual_menu():
+    settings = read_settings()
     import mastermind_cli
-    while True:
-        system('clear')
-        print('')
-        while True:
-            print("How big is the code? Enter nothing to go back.")
-            length = input(">>> ")
 
-            if length == '':
-                system('clear')
-                return 0
-            elif not length.isnumeric() or int(length) < 1:
-                system('clear')
-                print("Invalid input")
-            else:
-                break
-        
+    while True: 
         system('clear')
         print('')
 
         while True:
-            print(f"Enter a {length} digit code. Enter nothing to go back.")
-            code = input(">>> ")
+            code = get_secret_input(settings[0])
 
+            if code is None:
+                continue
             if code == '':
                 system('clear')
                 return 0
-            elif not code.isnumeric or len(code) != int(length):
-                system('clear')
-                print("Invalid input")
             else:
                 break
-        
-        settings = read_settings()
-        mastermind_cli.play_game(*settings, (*map(int, code),))
-        
+
+        mastermind_cli.play_game(*settings, (*map(int, code),))        
         choice = input("\nEnter anything to play again\n>>> ")
         if choice == '':
             return 1
+
+def get_secret_input(style):
+    if style == 2:
+        print("Enter a code that is at least 1 pin long. Enter nothing to go back.")
+        print("Each pin is represented by a single character. The legend for this is:")
+        print(
+            "* r = Red",
+            "* g = Green",
+            "* y = Yellow",
+            "* a = Azure",
+            "* p = Purple",
+            "* c = Cyan",
+            "* o = Orange",
+            "* b = Black",
+            "* w = White",
+            sep="\n"
+        )
+        print("\nNothing else is accepted. No capitals. No gaps.")
+        code = input(">>> ")
+        if not all(char in list(letter_to_number.keys()) for char in code):
+            system('clear')
+            print("Invalid input")
+            code = None
+        else:
+            code = "".join(letter_to_number[char] for char in code)
+    else:
+        print("Enter a code that is at least 1 digit long. Enter nothing to go back. Valid inputs are 1 through to 9.")
+        code = input(">>> ")
+        if not code.isnumeric() and code != '':
+            system('clear')
+            print("Invalid input")
+            code = None
+    
+    return code
     
 
 def load_menu():
