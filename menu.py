@@ -173,14 +173,42 @@ def edit_style():
     print('')
 
 def edit_length():
-    print("edit game length WIP")
-    input("Press Enter to Continue\n")
+    system('clear')
+    print('')
+
+    settings = read_settings()
+    while True:
+        print("Input whatever number you would like, as long as it is bigger than zero")
+
+        selection = input("\n>>> ")
+
+        if not selection.isnumeric() or int(selection) == 0:
+            system('clear')
+            print("Invalid input")
+        else:
+            edit_settings(1, int(selection))
+            break
+
     system('clear')
     print('')
 
 def edit_size():
-    print("edit secret size WIP")
-    input("Press Enter to Continue\n")
+    system('clear')
+    print('')
+
+    settings = read_settings()
+    while True:
+        print("Input whatever number you would like, as long as it is bigger than zero")
+
+        selection = input("\n>>> ")
+
+        if not selection.isnumeric() or int(selection) == 0:
+            system('clear')
+            print("Invalid input")
+        else:
+            edit_settings(2, int(selection))
+            break
+
     system('clear')
     print('')
 
